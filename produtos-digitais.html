@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produtos digitais — Andrômeda Agência Digital</title>
+<meta name="description" content="HQs, e-books e materiais ilustrados com histórias e personagens originais.">
+<link rel="icon" type="image/svg+xml" href="logo-icone-escuro.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><img src="logo-escuro.svg" alt="Andrômeda Agência Digital" height="40" style="display:block"></a>
+  <nav><a href="index.html#servicos">Todos os serviços</a><a href="index.html#contato">Contato</a></nav>
+</div></header>
+<main><div class="wrap pg">
+  <a class="back" href="index.html#servicos">← Voltar aos serviços</a>
+  <div class="ic">📚</div>
+  <h1>Produtos digitais</h1>
+  <p class="lead">HQs, e-books e materiais ilustrados com histórias e personagens originais.</p>
+  <div class="two">
+    <div class="card"><h3>O que está incluído</h3><ul class="ck">
+      <li>Personagem ou mascote para a sua marca</li>
+      <li>Histórias em quadrinhos digitais (EPUB)</li>
+      <li>E-books ilustrados</li>
+      <li>Materiais sob demanda no estilo combinado com você</li>
+      <li>Entrega em formato digital pronto para ler</li>
+    </ul></div>
+    <div class="card"><h3>Para quem é</h3><p>Marcas, escolas, autores e quem quer um produto digital próprio.</p>
+      <h3 style="margin-top:18px">Como começar</h3><p>Chame no WhatsApp, conte o que precisa e enviamos escopo, prazo e valor antes de começar.</p></div>
+  </div>
+  <a class="btn zap" id="pedir" href="#">Pedir orçamento pelo WhatsApp</a>
+  <h3 style="margin-top:44px">Outros serviços</h3>
+  <div class="others">
+    <a href="sites.html">Sites e landing pages</a>
+    <a href="cardapio-online.html">Cardápio online</a>
+    <a href="videos.html">Vídeos e Reels</a>
+    <a href="redes-sociais.html">Gestão de redes sociais</a>
+    <a href="automacao.html">Automação</a>
+  </div>
+</div></main>
+<footer><div class="wrap">© <span id="ano"></span> Andrômeda Agência Digital · Bragança Paulista, SP</div></footer>
+<a class="zapfix" id="zapfix" aria-label="WhatsApp" href="#">💬</a>
+<script>
+var WHATSAPP = "5511969097868";
+var MSG = "Olá! Tenho interesse em: Produtos digitais.";
+document.getElementById("ano").textContent = new Date().getFullYear();
+var link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MSG);
+document.getElementById("zapfix").href = link;
+document.getElementById("pedir").href = link;
+</script>
+</body>
+</html>
