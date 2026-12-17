@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzaria Bella Massa — Cardápio (demonstração)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--red:#b3261e;--red2:#8f1d17;--cream:#fff8ec;--ink:#2b1d16;--mut:#7a665a;--line:#ead9c3;--ok:#1faa59}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);padding-bottom:90px}
+.demo{background:#2b1d16;color:#ffd9a0;text-align:center;font-size:.8rem;padding:7px 10px}
+.demo a{color:#fff;text-decoration:underline}
+header{background:linear-gradient(160deg,var(--red),var(--red2));color:#fff;text-align:center;padding:28px 16px 24px}
+header .em{font-size:2.4rem}
+header h1{font-size:1.6rem;margin:4px 0 2px}
+header p{opacity:.9;font-size:.92rem}
+.info{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.82rem;opacity:.95}
+.tabs{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:8px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600}
+.tabs a.on{background:var(--red);border-color:var(--red);color:#fff}
+main{max-width:640px;margin:0 auto;padding:0 14px}
+h2{font-size:1.2rem;margin:26px 0 10px;color:var(--red2)}
+.it{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.it .ph{flex:none;width:62px;height:62px;border-radius:12px;background:#fdebd0;display:grid;place-items:center;font-size:1.9rem}
+.it .tx{flex:1;min-width:0}
+.it h3{font-size:1rem}
+.it p{font-size:.84rem;color:var(--mut);margin:2px 0 4px}
+.it .pr{font-weight:800;color:var(--red)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:1.2rem;cursor:pointer;line-height:1}
+.qty button.m{background:#e7d6bf;color:var(--ink)}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px;display:none}
+.bar.on{display:block}
+.bar .in{max-width:640px;margin:auto;display:flex;align-items:center;gap:12px}
+.bar .tot{flex:1;font-size:.9rem;color:var(--mut)}.bar .tot b{display:block;color:var(--ink);font-size:1.15rem}
+.bar button{background:var(--ok);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:1rem;cursor:pointer}
+.obs{margin:22px 0 0}
+.obs label{font-size:.85rem;color:var(--mut)}
+.obs textarea,.obs input{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.nota{font-size:.75rem;color:var(--mut);text-align:center;margin:26px 0}
+</style>
+</head>
+<body>
+<div class="demo">⚠️ Cardápio de <b>demonstração fictícia</b> da Andrômeda Agência Digital · <a href="../../cardapio-online.html">voltar</a></div>
+<header>
+  <div class="em">🍕</div>
+  <h1>Pizzaria Bella Massa</h1>
+  <p>Massa artesanal, forno a lenha</p>
+  <div class="info"><span>🕖 Ter a dom · 18h às 23h</span><span>📍 Bragança Paulista (exemplo)</span></div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="menu"></main>
+<main>
+  <div class="obs">
+    <label>Seu nome<input id="cli" placeholder="Como podemos te chamar?"></label>
+    <label style="display:block;margin-top:10px">Observações<textarea id="obs" rows="2" placeholder="Ex.: sem cebola, entregar no portão 2"></textarea></label>
+  </div>
+  <p class="nota">Itens, preços e endereço são fictícios, criados apenas para demonstrar o serviço de cardápio online.</p>
+</main>
+<div class="bar" id="bar"><div class="in"><div class="tot"><span id="qtd"></span><b id="tot"></b></div><button id="env">Enviar pedido pelo WhatsApp</button></div></div>
+
+<script>
+// Pedidos da demonstração chegam ao WhatsApp da Andrômeda. Num cliente real, vira o número da pizzaria.
+var WHATSAPP = "5511969097868";
+var CARDAPIO = [
+ {cat:"Pizzas", ic:"🍕", itens:[
+  ["Margherita","Molho de tomate, muçarela, manjericão fresco",42],
+  ["Calabresa","Calabresa fatiada, cebola e azeitonas",46],
+  ["Quatro Queijos","Muçarela, provolone, parmesão e gorgonzola",54],
+  ["Portuguesa","Presunto, ovos, cebola, ervilha e azeitonas",52],
+  ["Frango com Catupiry","Frango desfiado temperado e catupiry",50]]},
+ {cat:"Bebidas", ic:"🥤", itens:[
+  ["Refrigerante lata","350 ml (cola, guaraná ou limão)",7],
+  ["Suco natural","Laranja ou maracujá, 400 ml",10],
+  ["Água mineral","500 ml, com ou sem gás",5]]},
+ {cat:"Sobremesas", ic:"🍰", itens:[
+  ["Pizza doce de chocolate","Chocolate ao leite e morangos",44],
+  ["Pudim da casa","Fatia individual com calda de caramelo",12]]}
+];
+var qtd = {};
+var menu = document.getElementById("menu"), tabs = document.getElementById("tabs");
+var R = function(v){return "R$ " + v.toFixed(2).replace(".",",")};
+CARDAPIO.forEach(function(c,ci){
+  var a = document.createElement("a"); a.href="#c"+ci; a.textContent=c.cat; a.id="t"+ci; tabs.appendChild(a);
+  var h = document.createElement("h2"); h.id="c"+ci; h.textContent=c.cat; menu.appendChild(h);
+  c.itens.forEach(function(it,ii){
+    var k = ci+"-"+ii;
+    var d = document.createElement("div"); d.className="it";
+    d.innerHTML = '<div class="ph">'+c.ic+'</div><div class="tx"><h3>'+it[0]+'</h3><p>'+it[1]+'</p><span class="pr">'+R(it[2])+'</span></div>'+
+      '<div class="qty"><button class="m" aria-label="Remover">−</button><span id="q'+k+'">0</span><button aria-label="Adicionar">+</button></div>';
+    var b = d.querySelectorAll("button");
+    b[0].onclick = function(){ mudar(k,-1) }; b[1].onclick = function(){ mudar(k,1) };
+    menu.appendChild(d);
+  });
+});
+function item(k){ var p = k.split("-"); return CARDAPIO[p[0]].itens[p[1]]; }
+function mudar(k,d){
+  qtd[k] = Math.max(0,(qtd[k]||0)+d); document.getElementById("q"+k).textContent = qtd[k];
+  var n=0,t=0; for(var x in qtd){ n+=qtd[x]; t+=qtd[x]*item(x)[2]; }
+  document.getElementById("bar").className = "bar" + (n?" on":"");
+  document.getElementById("qtd").textContent = n + (n==1?" item":" itens");
+  document.getElementById("tot").textContent = R(t);
+}
+document.getElementById("env").onclick = function(){
+  var l = [], t = 0;
+  for (var x in qtd) if (qtd[x]) { var i = item(x); l.push(qtd[x]+"x "+i[0]+" — "+R(qtd[x]*i[2])); t += qtd[x]*i[2]; }
+  var nome = document.getElementById("cli").value.trim(), obs = document.getElementById("obs").value.trim();
+  var msg = "[PEDIDO DE DEMONSTRAÇÃO — Pizzaria Bella Massa]\n" + (nome?"Cliente: "+nome+"\n":"") + l.join("\n") + "\nTotal: " + R(t) + (obs?"\nObs.: "+obs:"");
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+};
+window.addEventListener("scroll", function(){
+  var on = 0; CARDAPIO.forEach(function(_,i){ if (document.getElementById("c"+i).getBoundingClientRect().top < 120) on = i; });
+  CARDAPIO.forEach(function(_,i){ document.getElementById("t"+i).className = i==on?"on":"" });
+});
+document.getElementById("t0").className = "on";
+</script>
+</body>
+</html>
